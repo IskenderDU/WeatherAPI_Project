@@ -1,0 +1,152 @@
+/* Размеры, отступы, цвета и шрифты взяты из макета Figma (фрейм screen, 1920×1234, 1:1 в px) */
+@import url("https://fonts.googleapis.com/css2?family=Karla&display=swap");
+
+:root {
+  --stroke: #a3a3a3;
+  --shadow: 0 5px 25px rgba(45, 45, 45, .25);
+  --glass: rgba(255, 255, 255, .9);   /* Fill/90 % */
+  --col: 808px;                        /* ширина колонки контента */
+  --side: max(16px, calc(50% - 404px));
+  /* В макете обводка «внутри» и не меняет размер блока, поэтому рисуем её inset-тенью */
+  --border-inset: inset 0 0 0 1px var(--stroke);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh; display: flex; flex-direction: column;
+  font: 400 16px/1 "Open Sans", sans-serif; color: #000;
+  /* bg.jpg — фото с облаками (положите рядом с index.html); градиент виден, пока файла нет */
+  background: url("bg.jpg") center / cover fixed, linear-gradient(#bfd5e2, #f5efe8 60%, #c3ced6) fixed;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; border: 0; background: none; }
+button { cursor: pointer; }
+dt, dd { margin: 0; }
+
+/* ---------- Шапка и подвал ---------- */
+.bar {
+  height: 56px; display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 0 var(--side);
+  box-shadow: var(--shadow), inset 0 -1px 0 var(--stroke);
+}
+header.bar { background: rgba(255, 255, 255, .3); }
+footer.bar {
+  margin-top: auto; justify-content: space-between; padding: 0 max(32px, var(--side));
+  background: rgba(255, 255, 255, .55); font-weight: 300;
+  box-shadow: var(--shadow), inset 0 1px 0 var(--stroke);
+}
+
+/* Кнопка-стрелка 40×40: padding 8 + иконка 24, радиус 5 */
+.arrow {
+  flex: none; width: 40px; height: 40px; padding: 8px; border-radius: 5px; background: #fff;
+  font-size: 0; display: flex; align-items: center; justify-content: center;
+}
+.arrow::before, .search button::before {
+  content: ""; display: block; width: 24px; height: 24px; background: #000;
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+.arrow[data-dir="1"]  { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z'/%3E%3C/svg%3E"); }
+.arrow[data-dir="-1"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z'/%3E%3C/svg%3E"); }
+
+/* Hover из макета (Button Icon, Property 1=hover): фон #1f1f1f, иконка белая */
+.arrow:hover, .search button[type="reset"]:hover { background: #1f1f1f; }
+.arrow:hover::before, .search button[type="reset"]:hover::before { background: #fff; }
+
+.scroller { display: flex; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
+.scroller::-webkit-scrollbar { display: none; }
+#cities { flex: 1; min-width: 0; gap: 16px; align-items: flex-start; }
+#cities button { padding: 0; white-space: nowrap; line-height: 1; }
+
+/* ---------- Колонка контента ---------- */
+main {
+  width: min(var(--col), 100% - 32px); margin: 40px auto 40px;
+  display: flex; flex-direction: column; gap: 40px;
+}
+
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px; }
+
+/* Поиск: блок 392×72 — подпись 16, отступ 8, поле 48 */
+#form { width: 392px; max-width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.search {
+  display: flex; align-items: center; height: 48px; width: 100%; padding-left: 24px;
+  overflow: hidden; border-radius: 5px; background: var(--glass);
+  box-shadow: var(--shadow), var(--border-inset);
+}
+.search input { flex: 1; min-width: 0; font-family: "Karla", sans-serif; color: #000; outline: none; }
+.search input::placeholder { color: #5f5f5f; opacity: 1; }
+.search button { flex: none; font-size: 0; display: flex; align-items: center; justify-content: center; }
+.search button[type="reset"] { width: 37px; height: 37px; padding: 8px; margin: 0 8px 0 16px; border-radius: 5px; }
+.search button[type="reset"]::before {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/%3E%3C/svg%3E");
+}
+.search .go { width: 48px; height: 100%; background: #000; }
+.search .go::before {
+  background: #fff;
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z'/%3E%3C/svg%3E");
+}
+
+/* Локальное время: 288×48 */
+.clock {
+  width: 288px; height: 48px; padding: 0 16px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+  border-radius: 5px; background: var(--glass); box-shadow: var(--shadow), var(--border-inset);
+}
+
+#status { color: #a11; }
+#status:empty { display: none; }
+
+/* ---------- Карточки ---------- */
+.card {
+  padding: 16px; border-radius: 5px; background: var(--glass);
+  box-shadow: var(--shadow), var(--border-inset);
+}
+
+/* Погода сейчас */
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-bottom: 36px; }
+h1 { font-size: 24px; font-weight: 600; line-height: 1; }
+#updated { font-size: 20px; line-height: 1; white-space: nowrap; }
+.now { display: flex; align-items: center; gap: 4px; height: 100px; margin-bottom: 10px; }
+#temp { font-size: 48px; line-height: 1; }
+#icon { width: 100px; height: 100px; object-fit: cover; }
+#desc { margin-bottom: 36px; }
+
+/* Две колонки с зазором 24, строки высотой 48, вертикальный зазор 10 */
+dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; row-gap: 10px; }
+dl div {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  height: 48px; padding: 16px 0; border-bottom: 1px solid var(--stroke); white-space: nowrap;
+}
+dl div:last-child { border-bottom: 0; }
+dt { font-weight: 400; }
+dd { font-weight: 600; }
+
+/* Прогноз каждые 3 часа */
+h2 { font-size: 20px; font-weight: 400; line-height: 1; margin-bottom: 8px; }
+.forecast { display: flex; align-items: center; gap: 8px; }
+.forecast .arrow { background: var(--glass); }
+.forecast .arrow:hover { background: #1f1f1f; }
+#hours { flex: 1; min-width: 0; align-items: flex-start; }
+
+/* Карточка часа: padding 16, иконка 59, зазоры 4 и 8 → 147×119 */
+.hour {
+  position: relative; flex: 0 0 auto; min-width: 147px; padding: 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 20px; font-weight: 300; line-height: 1; white-space: nowrap;
+}
+.hour div { display: flex; align-items: center; gap: 4px; font-size: 24px; font-weight: 400; line-height: 1; }
+.hour img { width: 59px; height: 59px; object-fit: cover; }
+/* Разделитель суток: линия 92px между 00:00 и 03:00 */
+.hour.midnight::after {
+  content: ""; position: absolute; right: 0; top: 50%; height: 92px; transform: translateY(-50%);
+  border-right: 1px solid var(--stroke);
+}
+
+/* ---------- Мобильная версия ---------- */
+@media (max-width: 640px) {
+  dl { grid-template-columns: 1fr; }
+  dl div:last-child { border-bottom: 1px solid var(--stroke); }
+  #form, .clock { width: 100%; }
+  .head { flex-wrap: wrap; }
+}

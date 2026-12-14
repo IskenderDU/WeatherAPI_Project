@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Прогноз погоды</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <button class="arrow" data-scroll="cities" data-dir="-1" aria-label="Назад">←</button>
+    <nav id="cities" class="scroller"></nav>
+    <button class="arrow" data-scroll="cities" data-dir="1" aria-label="Вперёд">→</button>
+  </header>
+
+  <main>
+    <div class="top">
+      <form id="form">
+        <label for="city">Введите город или район</label>
+        <div class="search">
+          <input id="city" placeholder="Например, Москва" autocomplete="off">
+          <button type="reset" aria-label="Очистить">✕</button>
+          <button type="submit" class="go" aria-label="Найти">⌕</button>
+        </div>
+      </form>
+      <div class="clock">Локальное время: <span id="time">—</span></div>
+    </div>
+
+    <p id="status" role="status"></p>
+
+    <section class="card">
+      <div class="head"><h1 id="name">—</h1><span id="updated"></span></div>
+      <div class="now"><span id="temp">—</span><img id="icon" alt="" hidden></div>
+      <p id="desc"></p>
+      <dl id="details"></dl>
+    </section>
+
+    <section class="card">
+      <h2>Прогноз на каждые 3 часа</h2>
+      <div class="forecast">
+        <button class="arrow" data-scroll="hours" data-dir="-1" aria-label="Раньше">←</button>
+        <div id="hours" class="scroller"></div>
+        <button class="arrow" data-scroll="hours" data-dir="1" aria-label="Позже">→</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bar">
+    <span>Data source: <a href="https://open-meteo.com">open-meteo.com</a></span>
+    <span>GitHub: <a href="https://github.com/IskenderDU">IskenderDU</a></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
