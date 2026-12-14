@@ -16,7 +16,7 @@
 HTML, CSS, JavaScript (без библиотек), Open-Meteo Forecast API и Geocoding API.
 
 ## Установка и запуск
-1. Клонируйте репозиторий: `git clone <ссылка на репозиторий>`
+1. Клонируйте репозиторий: `git clone https://github.com/IskenderDU/WeatherAPI_Project.git`
 2. Откройте `index.html` в браузере или запустите Live Server в VS Code.
 
 API-ключ и регистрация не нужны, нужен только интернет.
